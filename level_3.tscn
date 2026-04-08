@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://b3i60nwhverm7"]
+
+[ext_resource type="Script" uid="uid://c3jdgnut5nh8i" path="res://level_3.gd" id="1_16pka"]
+[ext_resource type="Script" uid="uid://5sj5flwa3gmi" path="res://player2.gd" id="2_16pka"]
+[ext_resource type="Texture2D" uid="uid://812c8hcjjk2o" path="res://character.png" id="2_j8bo8"]
+[ext_resource type="Texture2D" uid="uid://c4erik8wg0oil" path="res://Car.png" id="4_j8bo8"]
+[ext_resource type="Texture2D" uid="uid://gelsviad37jn" path="res://Icons/menu.png" id="5_6p2dc"]
+[ext_resource type="Texture2D" uid="uid://0u2la5d0v6gy" path="res://Icons/back button.png" id="6_7ds5r"]
+[ext_resource type="Texture2D" uid="uid://b1hw723syjp8a" path="res://Icons/Retry.png" id="6_fmu3g"]
+[ext_resource type="Texture2D" uid="uid://x7prp825okjt" path="res://Icons/NextLevel.png" id="7_liaj6"]
+[ext_resource type="AudioStream" uid="uid://br4nuwrkru5ds" path="res://sounds/victory.mp3" id="8_7ds5r"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6p2dc"]
+load_path = "res://.godot/imported/Road.png-5f6fd14f7113063e0842cd07f7da4f93.ctex"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_j8bo8"]
+radius = 50.0
+height = 116.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1jdk1"]
+size = Vector2(241, 106)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j8bo8"]
+size = Vector2(161, 22)
+
+[sub_resource type="SystemFont" id="SystemFont_j8bo8"]
+font_names = PackedStringArray("Comic Sans MS")
+
+[sub_resource type="LabelSettings" id="LabelSettings_j8bo8"]
+font = SubResource("SystemFont_j8bo8")
+font_size = 50
+font_color = Color(0.9696924, 0.9696924, 0.9696924, 1)
+outline_size = 5
+outline_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_7ds5r"]
+font_names = PackedStringArray("Comic Sans MS")
+
+[sub_resource type="LabelSettings" id="LabelSettings_liaj6"]
+font = SubResource("SystemFont_7ds5r")
+font_size = 32
+font_color = Color(1, 0, 0, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_b60u5"]
+font_size = 20
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Level3" type="Node2D" unique_id=818953265]
+position = Vector2(0, -6)
+script = ExtResource("1_16pka")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=515412605]
+offset_left = -58.0
+offset_top = -65.0
+offset_right = 1222.0
+offset_bottom = 655.0
+mouse_filter = 2
+texture = SubResource("CompressedTexture2D_6p2dc")
+stretch_mode = 6
+metadata/_edit_use_anchors_ = true
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=2049925142]
+script = ExtResource("2_16pka")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1755871513]
+position = Vector2(614.00006, 201.00002)
+scale = Vector2(0.2847824, 0.26662055)
+texture = ExtResource("2_j8bo8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=12608079]
+position = Vector2(612, 248)
+shape = SubResource("CapsuleShape2D_j8bo8")
+
+[node name="Car1" type="Area2D" parent="." unique_id=1377587196]
+position = Vector2(171, 392)
+
+[node name="Sprite2D" type="Sprite2D" parent="Car1" unique_id=1598741731]
+position = Vector2(3, -1.0000095)
+scale = Vector2(0.41100016, 0.39113104)
+texture = ExtResource("4_j8bo8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Car1" unique_id=771204613]
+position = Vector2(4, 6)
+shape = SubResource("RectangleShape2D_1jdk1")
+
+[node name="Car2" type="Area2D" parent="." unique_id=411610912]
+position = Vector2(1024, 527)
+
+[node name="Sprite2D" type="Sprite2D" parent="Car2" unique_id=1457117599]
+position = Vector2(3.0000296, -30.000004)
+scale = Vector2(0.42105272, 0.4110671)
+texture = ExtResource("4_j8bo8")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Car2" unique_id=501437015]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_1jdk1")
+
+[node name="WinZone" type="Area2D" parent="." unique_id=610550113]
+position = Vector2(603, 638)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WinZone" unique_id=1123008380]
+position = Vector2(2, 5)
+shape = SubResource("RectangleShape2D_j8bo8")
+
+[node name="WinWindow" type="Panel" parent="." unique_id=185292943]
+visible = false
+offset_top = -8.0
+offset_right = 1287.0
+offset_bottom = 662.0
+
+[node name="TextureRect" type="TextureRect" parent="WinWindow" unique_id=181346007]
+layout_mode = 0
+offset_left = 287.0
+offset_top = 123.0
+offset_right = 898.0
+offset_bottom = 491.0
+texture = ExtResource("5_6p2dc")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="WinWindow" unique_id=795908724]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 206.0
+offset_right = 828.0
+offset_bottom = 332.0
+text = "You Safely Crossed!"
+label_settings = SubResource("LabelSettings_j8bo8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitButton" type="Button" parent="WinWindow" unique_id=1857574190]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 14.0
+offset_right = 103.0
+offset_bottom = 99.0
+text = "
+"
+icon = ExtResource("6_7ds5r")
+expand_icon = true
+
+[node name="NextLevel" type="Button" parent="WinWindow" unique_id=2100172430]
+layout_mode = 0
+offset_left = 462.0
+offset_top = 298.0
+offset_right = 736.0
+offset_bottom = 455.0
+icon = ExtResource("7_liaj6")
+flat = true
+expand_icon = true
+
+[node name="RetryUI" type="CanvasLayer" parent="." unique_id=197709157]
+process_mode = 3
+visible = false
+
+[node name="TextureRect" type="TextureRect" parent="RetryUI" unique_id=100475726]
+offset_left = 273.0
+offset_top = 142.0
+offset_right = 918.0
+offset_bottom = 521.0
+texture = ExtResource("5_6p2dc")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="RetryUI" unique_id=760738191]
+offset_left = 246.0
+offset_top = 164.0
+offset_right = 939.0
+offset_bottom = 413.0
+text = "Whoopsy! It seems you've got hit!
+
+"
+label_settings = SubResource("LabelSettings_liaj6")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RetryButton" type="Button" parent="RetryUI" unique_id=1018269603]
+offset_left = 491.0
+offset_top = 383.0
+offset_right = 705.0
+offset_bottom = 443.0
+icon = ExtResource("6_fmu3g")
+expand_icon = true
+
+[node name="Label2" type="Label" parent="RetryUI" unique_id=322571642]
+offset_left = 303.0
+offset_top = 225.0
+offset_right = 883.0
+offset_bottom = 443.0
+text = "Safety tip: Look left and right before start crossing"
+label_settings = SubResource("LabelSettings_b60u5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WinSound" type="AudioStreamPlayer2D" parent="." unique_id=422698019]
+stream = ExtResource("8_7ds5r")
+volume_db = -15.0
+
+[connection signal="body_entered" from="Car1" to="." method="_on_car_1_body_entered"]
+[connection signal="body_entered" from="Car2" to="." method="_on_car_2_body_entered"]
+[connection signal="body_entered" from="WinZone" to="." method="_on_win_zone_body_entered"]
+[connection signal="pressed" from="WinWindow/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="WinWindow/NextLevel" to="." method="_on_next_level_pressed"]
+[connection signal="pressed" from="RetryUI/RetryButton" to="." method="_on_retry_button_pressed"]

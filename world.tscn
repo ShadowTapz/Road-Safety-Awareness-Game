@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://1svbulparmvi"]
+
+[ext_resource type="Texture2D" uid="uid://bd1qj535ilbu4" path="res://Zebra Crossing.png" id="1_f3sb7"]
+[ext_resource type="Texture2D" uid="uid://dip3ryl2l5auc" path="res://Icons/button.png" id="3_036b0"]
+[ext_resource type="Script" uid="uid://bbai2oryv5p2i" path="res://player.gd" id="3_aqk2v"]
+[ext_resource type="Texture2D" uid="uid://0u2la5d0v6gy" path="res://Icons/back button.png" id="4_aqk2v"]
+[ext_resource type="Texture2D" uid="uid://gelsviad37jn" path="res://Icons/menu.png" id="4_dwbse"]
+[ext_resource type="AudioStream" uid="uid://br4nuwrkru5ds" path="res://sounds/victory.mp3" id="5_036b0"]
+[ext_resource type="Texture2D" uid="uid://x7prp825okjt" path="res://Icons/NextLevel.png" id="5_pkg7o"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_dwbse"]
+load_path = "res://.godot/imported/character.png-7a996d3b758d22c506b76a7c15391284.ctex"
+
+[sub_resource type="SystemFont" id="SystemFont_tlwt5"]
+font_names = PackedStringArray("Comic Sans MS")
+
+[sub_resource type="LabelSettings" id="LabelSettings_aqk2v"]
+font = SubResource("SystemFont_tlwt5")
+font_size = 50
+outline_size = 5
+outline_color = Color(0.012617188, 0.012617188, 0.012617188, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_pkg7o"]
+font_names = PackedStringArray("Comic Sans MS")
+
+[sub_resource type="LabelSettings" id="LabelSettings_gbfbk"]
+font = SubResource("SystemFont_pkg7o")
+font_size = 30
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[node name="World" type="Node2D" unique_id=164738845]
+
+[node name="ZebraCrossing" type="Sprite2D" parent="." unique_id=743111329]
+position = Vector2(578.5, 326)
+scale = Vector2(0.90703124, 0.82000005)
+texture = ExtResource("1_f3sb7")
+
+[node name="Button" type="Button" parent="ZebraCrossing" unique_id=321531457]
+offset_left = -548.4927
+offset_top = -70.73169
+offset_right = -438.49268
+offset_bottom = 147.26831
+text = "
+"
+icon = ExtResource("3_036b0")
+flat = true
+expand_icon = true
+
+[node name="Player" type="Sprite2D" parent="ZebraCrossing" unique_id=1358182455]
+position = Vector2(-643.30756, 115.853676)
+scale = Vector2(0.5758978, 0.6054448)
+texture = SubResource("CompressedTexture2D_dwbse")
+script = ExtResource("3_aqk2v")
+
+[node name="RedLight" type="ColorRect" parent="." unique_id=1201285074]
+offset_left = 118.0
+offset_top = 102.0
+offset_right = 160.0
+offset_bottom = 147.0
+color = Color(1, 0, 0, 1)
+
+[node name="GreenLight" type="ColorRect" parent="." unique_id=646431687]
+offset_left = 119.0
+offset_top = 158.0
+offset_right = 159.0
+offset_bottom = 198.0
+color = Color(0.07123137, 0.07123139, 0.07123137, 1)
+
+[node name="WinWindow" type="Panel" parent="." unique_id=1820404151]
+visible = false
+offset_right = 1163.0
+offset_bottom = 656.0
+
+[node name="TextureRect" type="TextureRect" parent="WinWindow" unique_id=1286561709]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 129.0
+offset_right = 985.0
+offset_bottom = 522.0
+texture = ExtResource("4_dwbse")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="WinWindow" unique_id=184735280]
+layout_mode = 0
+offset_left = 279.0
+offset_top = 278.0
+offset_right = 924.0
+offset_bottom = 423.0
+text = "You Safely Reached School!
+"
+label_settings = SubResource("LabelSettings_aqk2v")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NextLevel" type="Button" parent="WinWindow" unique_id=1720108459]
+layout_mode = 0
+offset_left = 439.0
+offset_top = 324.0
+offset_right = 746.0
+offset_bottom = 480.0
+icon = ExtResource("5_pkg7o")
+flat = true
+expand_icon = true
+
+[node name="ExitButton" type="Button" parent="." unique_id=820049239]
+offset_left = 12.0
+offset_top = 14.0
+offset_right = 103.0
+offset_bottom = 100.0
+text = "
+
+"
+icon = ExtResource("4_aqk2v")
+flat = true
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label2" type="Label" parent="." unique_id=229256360]
+offset_left = 173.0
+offset_top = -22.0
+offset_right = 938.0
+offset_bottom = 157.0
+text = "Help the character cross the street"
+label_settings = SubResource("LabelSettings_gbfbk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WinSound" type="AudioStreamPlayer2D" parent="." unique_id=1124566317]
+stream = ExtResource("5_036b0")
+volume_db = -15.0
+
+[connection signal="pressed" from="ZebraCrossing/Button" to="ZebraCrossing/Player" method="_on_button_pressed"]
+[connection signal="pressed" from="WinWindow/NextLevel" to="ZebraCrossing/Player" method="_on_next_level_pressed"]
+[connection signal="pressed" from="ExitButton" to="ZebraCrossing/Player" method="_on_exit_button_pressed"]
